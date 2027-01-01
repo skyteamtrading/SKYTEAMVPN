@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="SKYTEAMVPN؛ پنل مدیریت فروش، پرداخت، کیف پول و عملیات سرویس‌های VPN با دامنه OpenVPN و IKEv2.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SKYTEAMVPN — مدیریت هوشمند عملیات VPN">
+  <meta property="og:description" content="معرفی پروژه، محدوده قابلیت‌ها، پروتکل‌ها و انتشار سورس نسخه 2.14.7.">
+  <meta property="og:url" content="https://skyteamtrading.github.io/SKYTEAMVPN/">
+  <link rel="icon" href="./assets/skyteamvpn-mark.svg" type="image/svg+xml">
+  <title>SKYTEAMVPN — مدیریت هوشمند عملیات VPN</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08111f;--panel:#101d31;--panel2:#12243b;--line:rgba(164,190,224,.15);--muted:#9aabc2;--text:#edf5ff;--teal:#58e0ce;--blue:#68b7ff;--violet:#a493ff;--amber:#ffcb7b;--ok:#7be0b1;--shadow:0 24px 80px rgba(0,0,0,.28);--radius:22px;--max:1160px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:95px}
+    body{margin:0;background:radial-gradient(900px 560px at 86% -10%,rgba(65,133,189,.2),transparent 65%),radial-gradient(700px 520px at 0% 34%,rgba(103,78,190,.14),transparent 68%),var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+    .top-progress{position:fixed;inset:0 0 auto;height:3px;z-index:100;background:transparent}
+    .top-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue),var(--violet))}
+    .site-header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(8,17,31,.78);backdrop-filter:blur(18px)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.08em}
+    .brand img{width:42px;height:42px}
+    .brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.12em;margin-top:-5px}
+    .nav-links{display:flex;align-items:center;gap:26px;color:#bfcee2;font-size:13px}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover{color:var(--teal)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .language,.menu-button{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);color:var(--text);padding:8px 12px;cursor:pointer}
+    .menu-button{display:none}
+    .hero{position:relative;padding:96px 0 78px;isolation:isolate}
+    .hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+    .hero:before{width:360px;height:360px;left:-145px;top:35px;background:radial-gradient(circle,rgba(77,128,255,.2),transparent 68%)}
+    .hero:after{width:400px;height:400px;right:26%;top:-130px;background:radial-gradient(circle,rgba(62,218,195,.11),transparent 69%)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(88,224,206,.25);border-radius:999px;background:rgba(88,224,206,.07);color:#9df1e4;font-size:12px;font-weight:750}
+    .pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px rgba(88,224,206,.12)}
+    h1{font-size:clamp(42px,6vw,70px);line-height:1.18;letter-spacing:-.045em;margin:24px 0 18px;font-weight:900}
+    h1 .gradient{background:linear-gradient(100deg,#f7fbff 12%,#8fe9df 54%,#9fa5ff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .hero-copy{font-size:17px;color:#afbed2;max-width:650px;margin:0}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:14px;font-size:14px;font-weight:800;transition:transform .2s,box-shadow .2s,border-color .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{color:#07151d;background:linear-gradient(100deg,#76ead8,#70c9ff);box-shadow:0 12px 35px rgba(79,207,205,.17)}
+    .btn-secondary{border:1px solid var(--line);background:rgba(255,255,255,.045);color:#e2efff}
+    .hero-note{font-size:12px;color:var(--muted);margin-top:18px}
+    .hero-visual{position:relative;min-height:380px;display:grid;place-items:center}
+    .orbit{position:absolute;width:340px;height:340px;border:1px solid rgba(141,175,227,.13);border-radius:50%;box-shadow:0 0 90px rgba(58,135,189,.08),inset 0 0 60px rgba(58,135,189,.06)}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed rgba(135,170,228,.17);border-radius:50%;inset:32px}
+    .orbit:after{inset:72px}
+    .visual-core{position:relative;width:190px;height:190px;border-radius:42px;background:linear-gradient(145deg,rgba(28,57,83,.98),rgba(14,28,49,.98));border:1px solid rgba(107,215,218,.3);box-shadow:0 30px 90px rgba(0,0,0,.42),0 0 60px rgba(76,197,199,.1);display:grid;place-items:center;transform:rotate(-5deg)}
+    .visual-core img{width:100px;height:100px;transform:rotate(5deg)}
+    .float-card{position:absolute;min-width:150px;padding:13px 15px;border:1px solid var(--line);border-radius:16px;background:rgba(16,29,49,.9);box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+    .float-card b{display:block;font-size:13px}
+    .float-card small{display:block;color:var(--muted);font-size:11px}
+    .float-one{top:40px;right:0}
+    .float-two{bottom:38px;left:0}
+    .float-three{bottom:0;right:18%}
+    .mini-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:6px;background:var(--teal)}
+    .section{padding:82px 0}
+    .section-head{max-width:720px;margin-bottom:32px}
+    .kicker{font-size:11px;font-weight:850;letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+    h2{font-size:clamp(28px,4vw,42px);line-height:1.25;letter-spacing:-.03em;margin:10px 0 12px}
+    .section-head p{margin:0;color:var(--muted);font-size:15px}
+    .status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .status-card,.feature-card,.protocol-card,.release-card,.safety-card,.faq-item{border:1px solid var(--line);background:linear-gradient(145deg,rgba(19,37,60,.8),rgba(13,27,46,.78));border-radius:var(--radius)}
+    .status-card{padding:21px 22px;position:relative;overflow:hidden}
+    .status-card:after{content:"";position:absolute;width:90px;height:90px;left:-34px;bottom:-52px;border-radius:50%;background:rgba(88,224,206,.1);filter:blur(2px)}
+    .status-label{font-size:12px;color:var(--muted)}
+    .status-value{font-size:26px;font-weight:900;display:block;margin-top:4px;letter-spacing:-.02em}
+    .status-detail{font-size:11px;color:#93a8c2;margin-top:2px}
+    .cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature-card{padding:25px;transition:transform .25s,border-color .25s}
+    .feature-card:hover,.protocol-card:hover{transform:translateY(-5px);border-color:rgba(88,224,206,.36)}
+    .icon-box{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(88,224,206,.1);color:var(--teal);font-size:21px;margin-bottom:18px}
+    .feature-card h3,.protocol-card h3{margin:0 0 8px;font-size:17px}
+    .feature-card p,.protocol-card p{margin:0;color:var(--muted);font-size:13px}
+    .micro-tag{display:inline-block;margin-top:18px;padding:4px 9px;border-radius:8px;background:rgba(123,224,177,.08);color:#9de8c3;font-size:10px;font-weight:800}
+    .protocol-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .protocol-card{padding:28px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+    .protocol-card:after{content:"";position:absolute;width:170px;height:170px;top:-100px;left:-70px;background:radial-gradient(circle,rgba(104,183,255,.15),transparent 70%)}
+    .protocol-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .protocol-chip{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:#a9bad0;font-size:10px;white-space:nowrap}
+    .protocol-state{display:block;margin-top:18px;font-size:11px;color:var(--amber)}
+    .release-wrap{display:grid;grid-template-columns:1fr .72fr;gap:18px;align-items:stretch}
+    .release-card{padding:30px;overflow:hidden;position:relative}
+    .release-card:before{content:"";position:absolute;inset:auto auto -160px -120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(86,171,255,.16),transparent 70%)}
+    .release-title{display:flex;align-items:center;gap:12px;position:relative}
+    .version-pill{border-radius:11px;background:rgba(88,224,206,.12);color:#a5f3e6;padding:6px 10px;font-size:12px;font-weight:850}
+    .release-title h3{margin:0;font-size:25px}
+    .release-card>p{color:var(--muted);font-size:13px;max-width:630px;position:relative}
+    .test-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0;position:relative}
+    .test-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.035);font-size:12px;color:#c7d6e8}
+    .pass{color:var(--ok);font-weight:850}
+    .hash-box{position:relative;margin-top:20px;padding:13px;border:1px solid var(--line);border-radius:13px;background:rgba(4,12,23,.45)}
+    .hash-box small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+    .hash-line{display:flex;align-items:center;gap:10px}
+    .hash-line code{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#b9d2f4;overflow-wrap:anywhere;direction:ltr;text-align:left;flex:1}
+    .copy-btn{flex:none;border:1px solid var(--line);border-radius:9px;padding:6px 9px;color:#dceaff;background:#ffffff0a;cursor:pointer;font-size:11px}
+    .release-side{display:flex;flex-direction:column;gap:14px}
+    .side-card{flex:1;border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:rgba(17,32,53,.75)}
+    .side-card .big{font-size:32px;font-weight:900;display:block}
+    .side-card p{margin:0;color:var(--muted);font-size:12px}
+    .safety-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .safety-card{padding:23px}
+    .safety-card h3{font-size:16px;margin:0 0 11px}
+    .safety-card ul{margin:0;padding-inline-start:19px;color:var(--muted);font-size:13px}
+    .safety-card li+li{margin-top:7px}
+    .warning-card{border-color:rgba(255,203,123,.25);background:linear-gradient(145deg,rgba(56,43,30,.36),rgba(17,30,47,.8))}
+    .warning-card h3{color:#ffd69b}
+    .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .faq-item{padding:20px}
+    .faq-item h3{margin:0 0 8px;font-size:14px}
+    .faq-item p{margin:0;color:var(--muted);font-size:12px}
+    .final-cta{padding:36px;border-radius:28px;border:1px solid rgba(104,183,255,.2);background:radial-gradient(500px 180px at 15% 50%,rgba(90,110,230,.13),transparent 70%),linear-gradient(120deg,rgba(18,42,61,.95),rgba(16,28,49,.92));display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .final-cta h2{font-size:27px;margin:0 0 6px}
+    .final-cta p{margin:0;color:var(--muted);font-size:13px}
+    footer{padding:35px 0 44px;border-top:1px solid var(--line);margin-top:75px;color:var(--muted);font-size:11px}
+    .footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .footer-brand{display:flex;align-items:center;gap:9px;color:#dceaff;font-weight:850}
+    .footer-brand img{width:30px;height:30px}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    #backTop{position:fixed;bottom:22px;inset-inline-end:22px;width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:#152941;color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+    #backTop.show{opacity:1;pointer-events:auto}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:20px}.hero-visual{min-height:340px}.hero{padding-top:65px}.nav-links{gap:15px}.release-wrap{grid-template-columns:1fr}.release-side{display:grid;grid-template-columns:1fr 1fr}}
+    @media(max-width:700px){.container{width:min(100% - 28px,var(--max))}.nav{height:68px}.menu-button{display:inline-flex}.nav-links{display:none;position:absolute;top:68px;inset-inline:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#0c1a2c;flex-direction:column;align-items:stretch;gap:10px}.nav-links.open{display:flex}.nav-links a{padding:8px}.hero{padding:55px 0 45px}h1{font-size:43px}.hero-copy{font-size:15px}.hero-visual{min-height:285px;transform:scale(.88)}.orbit{width:290px;height:290px}.visual-core{width:160px;height:160px}.visual-core img{width:86px}.float-one{right:-5px}.float-two{left:-7px}.status-grid,.cards-3{grid-template-columns:1fr}.protocol-grid,.safety-grid,.faq-list{grid-template-columns:1fr}.section{padding:60px 0}.test-list{grid-template-columns:1fr}.release-card{padding:22px}.release-side{grid-template-columns:1fr 1fr}.final-cta{padding:24px;display:block}.final-cta .btn{margin-top:18px}.footer-row{flex-direction:column;align-items:flex-start}}
+    @media(max-width:420px){.nav-actions{gap:6px}.language,.menu-button{padding:7px 9px}.brand{font-size:13px}.hero-cta .btn{width:100%}.release-side{grid-template-columns:1fr}.hash-line{align-items:flex-start;flex-direction:column}.copy-btn{align-self:flex-start}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="top-progress" aria-hidden="true"><span id="progress"></span></div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="SKYTEAMVPN home">
+        <img src="./assets/skyteamvpn-mark.svg" alt="">
+        <span>SKYTEAMVPN<small>VPN OPERATIONS PLATFORM</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about" data-fa="معرفی" data-en="Overview">معرفی</a>
+        <a href="#capabilities" data-fa="قابلیت‌ها" data-en="Capabilities">قابلیت‌ها</a>
+        <a href="#protocols" data-fa="پروتکل‌ها" data-en="Protocols">پروتکل‌ها</a>
+        <a href="#release" data-fa="انتشار" data-en="Release">انتشار</a>
+        <a href="#status" data-fa="وضعیت عملیاتی" data-en="Operations">وضعیت عملیاتی</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="language" id="languageToggle" type="button" aria-label="Switch language">EN</button>
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span><span data-fa="نسخهٔ سورس 2.14.7 منتشر شده است" data-en="Source release 2.14.7 is published">نسخهٔ سورس 2.14.7 منتشر شده است</span></div>
+          <h1><span data-fa="مدیریت هوشمند" data-en="A smarter way to">مدیریت هوشمند</span><br><span class="gradient" data-fa="عملیات VPN" data-en="manage VPN operations">عملیات VPN</span></h1>
+          <p class="hero-copy" data-fa="SKYTEAMVPN یک پنل متمرکز برای مدیریت چرخهٔ فروش اشتراک، پرداخت، کیف پول و گزارش‌های سرویس VPN است؛ با دامنهٔ فنی مشخص و وضعیت عملیاتی شفاف." data-en="SKYTEAMVPN is a focused control panel for subscription sales, payments, wallet operations and service reporting — with a clearly defined technical scope and transparent operational status.">SKYTEAMVPN یک پنل متمرکز برای مدیریت چرخهٔ فروش اشتراک، پرداخت، کیف پول و گزارش‌های سرویس VPN است؛ با دامنهٔ فنی مشخص و وضعیت عملیاتی شفاف.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/skyteamtrading/SKYTEAMVPN/releases/tag/v2.14.7"><span data-fa="مشاهده انتشار رسمی" data-en="View official release">مشاهده انتشار رسمی</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="https://github.com/skyteamtrading/SKYTEAMVPN"><span data-fa="مشاهده مخزن GitHub" data-en="Explore GitHub repository">مشاهده مخزن GitHub</span> <span aria-hidden="true">⌘</span></a>
+          </div>
+          <p class="hero-note" data-fa="انتشار سورس با استقرار روی سرور عملیاتی یکسان نیست؛ جزئیات در بخش وضعیت عملیاتی آمده است." data-en="A source release is not a production deployment. See the operations section for the exact status.">انتشار سورس با استقرار روی سرور عملیاتی یکسان نیست؛ جزئیات در بخش وضعیت عملیاتی آمده است.</p>
+        </div>
+        <div class="hero-visual" aria-label="SKYTEAMVPN visual identity">
+          <div class="orbit"></div>
+          <div class="visual-core"><img src="./assets/skyteamvpn-mark.svg" alt="SKYTEAMVPN"></div>
+          <div class="float-card float-one"><b><span class="mini-dot"></span>OpenVPN</b><small data-fa="در محدودهٔ پروژه" data-en="In project scope">در محدودهٔ پروژه</small></div>
+          <div class="float-card float-two"><b><span class="mini-dot"></span>IKEv2 / IPsec</b><small data-fa="در محدودهٔ پروژه" data-en="In project scope">در محدودهٔ پروژه</small></div>
+          <div class="float-card float-three"><b>v2.14.7</b><small data-fa="انتشار سورس" data-en="Source release">انتشار سورس</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="about">
+      <div class="status-grid">
+        <article class="status-card reveal"><span class="status-label" data-fa="آخرین انتشار سورس" data-en="Latest source release">آخرین انتشار سورس</span><strong class="status-value">v2.14.7</strong><div class="status-detail" data-fa="منتشرشده در GitHub" data-en="Published on GitHub">منتشرشده در GitHub</div></article>
+        <article class="status-card reveal"><span class="status-label" data-fa="نسخهٔ محیط عملیاتی" data-en="Production environment">نسخهٔ محیط عملیاتی</span><strong class="status-value">v2.14.6</strong><div class="status-detail" data-fa="نسخهٔ جدید هنوز مستقر نشده است" data-en="The new version is not deployed yet">نسخهٔ جدید هنوز مستقر نشده است</div></article>
+        <article class="status-card reveal"><span class="status-label" data-fa="پروتکل‌های در محدوده" data-en="Protocols in scope">پروتکل‌های در محدوده</span><strong class="status-value">02</strong><div class="status-detail">OpenVPN · IKEv2/IPsec</div></article>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker" data-fa="توانمندی‌های پنل" data-en="Platform capabilities">توانمندی‌های پنل</span><h2 data-fa="کنترل مالی و عملیاتی، در یک جریان واحد" data-en="Financial and operational control in one workflow">کنترل مالی و عملیاتی، در یک جریان واحد</h2><p data-fa="تمرکز پروژه بر نظم‌دادن به جریان فروش و گزارش‌های مدیریتی است. موارد زیر در آزمون‌های محیط توسعه بررسی شده‌اند و نباید با تأیید کامل Production اشتباه گرفته شوند." data-en="The project focuses on structured sales workflows and management reporting. The items below have been exercised in development tests and should not be read as full production certification.">تمرکز پروژه بر نظم‌دادن به جریان فروش و گزارش‌های مدیریتی است. موارد زیر در آزمون‌های محیط توسعه بررسی شده‌اند و نباید با تأیید کامل Production اشتباه گرفته شوند.</p></div>
+        <div class="cards-3">
+          <article class="feature-card reveal"><div class="icon-box">↗</div><h3 data-fa="فروش اشتراک" data-en="Subscription sales">فروش اشتراک</h3><p data-fa="ثبت فروش خالص و تفکیک داده‌ها برای بررسی روند فروش و عملکرد مشتریان." data-en="Track net subscription sales and organize data for sales and customer performance review.">ثبت فروش خالص و تفکیک داده‌ها برای بررسی روند فروش و عملکرد مشتریان.</p><span class="micro-tag" data-fa="بررسی‌شده در آزمون‌ها" data-en="Exercised in tests">بررسی‌شده در آزمون‌ها</span></article>
+          <article class="feature-card reveal"><div class="icon-box">◈</div><h3 data-fa="پرداخت و کیف پول" data-en="Payments and wallet">پرداخت و کیف پول</h3><p data-fa="بررسی دریافت‌های نقدی خارجی، بدهی شارژ کیف پول و منطق بازپرداخت." data-en="Exercise external cash receipts, wallet top-up liabilities and refund logic.">بررسی دریافت‌های نقدی خارجی، بدهی شارژ کیف پول و منطق بازپرداخت.</p><span class="micro-tag" data-fa="بررسی‌شده در آزمون‌ها" data-en="Exercised in tests">بررسی‌شده در آزمون‌ها</span></article>
+          <article class="feature-card reveal"><div class="icon-box">▥</div><h3 data-fa="گزارش‌های مدیریتی" data-en="Management reporting">گزارش‌های مدیریتی</h3><p data-fa="نمودار هفت‌روزه و تفکیک گزارش بر اساس پروتکل و مشتری." data-en="Seven-day charting and reporting breakdowns by protocol and customer.">نمودار هفت‌روزه و تفکیک گزارش بر اساس پروتکل و مشتری.</p><span class="micro-tag" data-fa="بررسی‌شده در آزمون‌ها" data-en="Exercised in tests">بررسی‌شده در آزمون‌ها</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="protocols">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker" data-fa="دامنهٔ فنی" data-en="Technical scope">دامنهٔ فنی</span><h2 data-fa="دو پروتکل؛ بدون انحراف از محدوده" data-en="Two protocols. A deliberately focused scope.">دو پروتکل؛ بدون انحراف از محدوده</h2><p data-fa="پروژه فقط OpenVPN و IKEv2/IPsec را دنبال می‌کند. وضعیت آماده‌سازی و آزمون هرکدام به‌صورت جداگانه بیان شده است." data-en="The project targets OpenVPN and IKEv2/IPsec only. Preparation and test status are stated separately for each.">پروژه فقط OpenVPN و IKEv2/IPsec را دنبال می‌کند. وضعیت آماده‌سازی و آزمون هرکدام به‌صورت جداگانه بیان شده است.</p></div>
+        <div class="protocol-grid">
+          <article class="protocol-card reveal"><div class="protocol-top"><h3>OpenVPN</h3><span class="protocol-chip" data-fa="در محدوده" data-en="In scope">در محدوده</span></div><p data-fa="در نسخهٔ 2.14.7 مسیر اجرایی EasyRSA، مسیر PKI خصوصی و مهاجرت محافظه‌کارانهٔ تنظیمات اصلاح شده‌اند. این تغییرات به معنی ساخت CA یا فعال‌سازی سرویس روی سرور اصلی نیست." data-en="Version 2.14.7 corrects the EasyRSA executable path, private PKI path and conservative configuration migration. These changes do not create the production CA or enable the service on the live server.">در نسخهٔ 2.14.7 مسیر اجرایی EasyRSA، مسیر PKI خصوصی و مهاجرت محافظه‌کارانهٔ تنظیمات اصلاح شده‌اند. این تغییرات به معنی ساخت CA یا فعال‌سازی سرویس روی سرور اصلی نیست.</p><span class="protocol-state" data-fa="وضعیت Production: فعال نشده است" data-en="Production status: not enabled">وضعیت Production: فعال نشده است</span></article>
+          <article class="protocol-card reveal"><div class="protocol-top"><h3>IKEv2 / IPsec</h3><span class="protocol-chip" data-fa="در محدوده" data-en="In scope">در محدوده</span></div><p data-fa="پیاده‌سازی و اعتبارسنجی اتصال عمومی در برنامهٔ فنی پروژه قرار دارد. آزمون End-to-End عمومی تا تهیهٔ سرور واقعی با IPv4 عمومی و دسترسی ورودی به تعویق افتاده است." data-en="Implementation and public connectivity validation are in the project scope. Public end-to-end testing is deferred until a real server with a public IPv4 address and inbound access is available.">پیاده‌سازی و اعتبارسنجی اتصال عمومی در برنامهٔ فنی پروژه قرار دارد. آزمون End-to-End عمومی تا تهیهٔ سرور واقعی با IPv4 عمومی و دسترسی ورودی به تعویق افتاده است.</p><span class="protocol-state" data-fa="آزمون عمومی اتصال: انجام نشده" data-en="Public connectivity test: not performed">آزمون عمومی اتصال: انجام نشده</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="release">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker" data-fa="انتشار رسمی" data-en="Official release">انتشار رسمی</span><h2 data-fa="نسخهٔ 2.14.7؛ سورس قابل بررسی" data-en="Version 2.14.7 — inspectable source">نسخهٔ 2.14.7؛ سورس قابل بررسی</h2><p data-fa="بستهٔ سورس با manifest و فایل‌های هش در GitHub Release قرار گرفته است تا یکپارچگی آن قابل بررسی باشد." data-en="The source archive is published with a manifest and checksum files so its integrity can be independently checked.">بستهٔ سورس با manifest و فایل‌های هش در GitHub Release قرار گرفته است تا یکپارچگی آن قابل بررسی باشد.</p></div>
+        <div class="release-wrap">
+          <article class="release-card reveal">
+            <div class="release-title"><span class="version-pill">SOURCE · v2.14.7</span><h3 data-fa="گزارش اعتبارسنجی" data-en="Validation summary">گزارش اعتبارسنجی</h3></div>
+            <p data-fa="این شاخص‌ها از گزارش انتشار نسخه آمده‌اند و به آزمون‌های ثبت‌شدهٔ سورس اشاره دارند، نه آزمون اتصال عمومی VPN." data-en="These figures come from the release record and describe source validation, not public VPN connectivity tests.">این شاخص‌ها از گزارش انتشار نسخه آمده‌اند و به آزمون‌های ثبت‌شدهٔ سورس اشاره دارند، نه آزمون اتصال عمومی VPN.</p>
+            <div class="test-list">
+              <div class="test-item"><span>Python suites</span><strong class="pass">13 / 13</strong></div>
+              <div class="test-item"><span>EasyRSA config</span><strong class="pass">9 / 9</strong></div>
+              <div class="test-item"><span>Rust tests</span><strong class="pass">27 / 27</strong></div>
+              <div class="test-item"><span>fmt · Clippy · build</span><strong class="pass">PASS</strong></div>
+              <div class="test-item"><span>Python compileall</span><strong class="pass">PASS</strong></div>
+              <div class="test-item"><span>Shell syntax</span><strong class="pass">PASS</strong></div>
+            </div>
+            <div class="hash-box"><small>SHA-256 · SKYTEAMVPN-v2.14.7-source.zip</small><div class="hash-line"><code id="hashValue">020aa14bdcfb2c6e043a36349c6d2637657ace3d5699b33fd2ccee778e121567</code><button class="copy-btn" id="copyHash" type="button" data-fa="کپی هش" data-en="Copy hash">کپی هش</button></div></div>
+            <div class="hero-cta"><a class="btn btn-primary" href="https://github.com/skyteamtrading/SKYTEAMVPN/releases/download/v2.14.7/SKYTEAMVPN-v2.14.7-source.zip" data-fa="دانلود فایل سورس" data-en="Download source ZIP">دانلود فایل سورس</a><a class="btn btn-secondary" href="https://github.com/skyteamtrading/SKYTEAMVPN/releases/tag/v2.14.7" data-fa="مشاهده همه فایل‌ها" data-en="View all release assets">مشاهده همه فایل‌ها</a></div>
+          </article>
+          <div class="release-side">
+            <article class="side-card reveal"><span class="big">83</span><p data-fa="فایل در بستهٔ سورس" data-en="Files in the source archive">فایل در بستهٔ سورس</p></article>
+            <article class="side-card reveal"><span class="big">293 KB</span><p data-fa="اندازهٔ آرشیو ZIP" data-en="Source ZIP size">اندازهٔ آرشیو ZIP</p></article>
+            <article class="side-card reveal"><span class="big">SHA-256</span><p data-fa="هش بسته در Release ثبت شده است" data-en="Archive digest is recorded in the release">هش بسته در Release ثبت شده است</p></article>
+            <article class="side-card reveal"><span class="big">GitHub</span><p data-fa="انتشار عمومی سورس" data-en="Public source release">انتشار عمومی سورس</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="status">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker" data-fa="شفافیت عملیاتی" data-en="Operational transparency">شفافیت عملیاتی</span><h2 data-fa="انتشار کد، به معنی استقرار نیست" data-en="Publishing code is not deploying production">انتشار کد، به معنی استقرار نیست</h2><p data-fa="وضعیت فعلی محیط عملیاتی برای جلوگیری از برداشت اشتباه، به‌صورت مستقل از نسخهٔ منتشرشده نمایش داده می‌شود." data-en="The live environment is reported separately from the published source version to avoid ambiguity.">وضعیت فعلی محیط عملیاتی برای جلوگیری از برداشت اشتباه، به‌صورت مستقل از نسخهٔ منتشرشده نمایش داده می‌شود.</p></div>
+        <div class="safety-grid">
+          <article class="safety-card reveal"><h3><span class="mini-dot"></span><span data-fa="وضعیت تأییدشده" data-en="Confirmed status">وضعیت تأییدشده</span></h3><ul><li data-fa="پنل و Agent عملیاتی روی نسخهٔ 2.14.6 باقی مانده‌اند." data-en="The production panel and agent remain on v2.14.6.">پنل و Agent عملیاتی روی نسخهٔ 2.14.6 باقی مانده‌اند.</li><li data-fa="انتشار 2.14.7 فقط شامل سورس است." data-en="The v2.14.7 publication is source-only.">انتشار 2.14.7 فقط شامل سورس است.</li><li data-fa="در این انتشار تغییری در دیتابیس Production انجام نشده است." data-en="No production database change was made as part of this release.">در این انتشار تغییری در دیتابیس Production انجام نشده است.</li></ul></article>
+          <article class="safety-card warning-card reveal"><h3>! <span data-fa="موارد انجام‌نشده" data-en="Not yet performed">موارد انجام‌نشده</span></h3><ul><li data-fa="CA اصلی ساخته نشده و OpenVPN در Production فعال نشده است." data-en="The production CA has not been created and OpenVPN is not enabled in production.">CA اصلی ساخته نشده و OpenVPN در Production فعال نشده است.</li><li data-fa="آزمون عمومی End-to-End VPN انجام نشده است." data-en="Public end-to-end VPN connectivity has not been tested.">آزمون عمومی End-to-End VPN انجام نشده است.</li><li data-fa="هیچ استقرار یا افزودن سرور جدیدی انجام نشده است." data-en="No deployment or additional server provisioning has taken place.">هیچ استقرار یا افزودن سرور جدیدی انجام نشده است.</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker" data-fa="پاسخ به پرسش‌ها" data-en="Frequently asked questions">پاسخ به پرسش‌ها</span><h2 data-fa="قبل از شروع بدانید" data-en="What to know before you start">قبل از شروع بدانید</h2></div>
+        <div class="faq-list">
+          <article class="faq-item reveal"><h3 data-fa="آیا نسخهٔ 2.14.7 روی سرور اصلی نصب شده است؟" data-en="Is v2.14.7 installed on the production server?">آیا نسخهٔ 2.14.7 روی سرور اصلی نصب شده است؟</h3><p data-fa="خیر. نسخهٔ عملیاتی پنل و Agent همچنان 2.14.6 است." data-en="No. The production panel and agent are still on v2.14.6.">خیر. نسخهٔ عملیاتی پنل و Agent همچنان 2.14.6 است.</p></article>
+          <article class="faq-item reveal"><h3 data-fa="کدام پروتکل‌ها در پروژه هستند؟" data-en="Which protocols are in scope?">کدام پروتکل‌ها در پروژه هستند؟</h3><p data-fa="فقط OpenVPN و IKEv2/IPsec؛ پروتکل دیگری در محدودهٔ پروژه نیست." data-en="Only OpenVPN and IKEv2/IPsec. No other protocol is in scope.">فقط OpenVPN و IKEv2/IPsec؛ پروتکل دیگری در محدودهٔ پروژه نیست.</p></article>
+          <article class="faq-item reveal"><h3 data-fa="آیا اتصال VPN از اینترنت عمومی تست شده است؟" data-en="Has public VPN connectivity been tested?">آیا اتصال VPN از اینترنت عمومی تست شده است؟</h3><p data-fa="خیر. آزمون عمومی اتصال تا فراهم‌شدن زیرساخت واقعی مناسب به تعویق افتاده است." data-en="No. Public connectivity testing is deferred until suitable real infrastructure is available.">خیر. آزمون عمومی اتصال تا فراهم‌شدن زیرساخت واقعی مناسب به تعویق افتاده است.</p></article>
+          <article class="faq-item reveal"><h3 data-fa="چطور صحت بسته را بررسی کنم؟" data-en="How can I verify the source archive?">چطور صحت بسته را بررسی کنم؟</h3><p data-fa="فایل SHA256SUMS را از صفحهٔ Release دریافت و با sha256sum کنترل کنید." data-en="Download SHA256SUMS from the release and verify the archive with sha256sum.">فایل SHA256SUMS را از صفحهٔ Release دریافت و با sha256sum کنترل کنید.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="final-cta reveal">
+        <div><h2 data-fa="سورس و تاریخچهٔ پروژه را بررسی کنید" data-en="Explore the source and project history">سورس و تاریخچهٔ پروژه را بررسی کنید</h2><p data-fa="همهٔ تغییرات، فایل‌های انتشار و اطلاعات اعتبارسنجی در مخزن و GitHub Release قرار دارند." data-en="Changes, release files and validation records are available in the repository and GitHub Release.">همهٔ تغییرات، فایل‌های انتشار و اطلاعات اعتبارسنجی در مخزن و GitHub Release قرار دارند.</p></div>
+        <a class="btn btn-primary" href="https://github.com/skyteamtrading/SKYTEAMVPN"><span data-fa="ورود به مخزن" data-en="Open repository">ورود به مخزن</span> ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="footer-brand"><img src="./assets/skyteamvpn-mark.svg" alt=""> SKYTEAMVPN</div>
+      <div data-fa="انتشار سورس 2.14.7 · نسخهٔ وب‌سایت 1.0.0 · وضعیت عملیاتی: 2.14.6" data-en="Source release 2.14.7 · Website revision 1.0.0 · Production: 2.14.6">انتشار سورس 2.14.7 · نسخهٔ وب‌سایت 1.0.0 · وضعیت عملیاتی: 2.14.6</div>
+      <a href="https://github.com/skyteamtrading/SKYTEAMVPN" data-fa="مخزن GitHub ↗" data-en="GitHub repository ↗">مخزن GitHub ↗</a>
+    </div>
+  </footer>
+
+  <button id="backTop" type="button" aria-label="Back to top">↑</button>
+  <script>
+    (function(){
+      var html=document.documentElement;
+      var lang="fa";
+      var langButton=document.getElementById("languageToggle");
+      var menuButton=document.getElementById("menuToggle");
+      var nav=document.getElementById("navLinks");
+      var progress=document.getElementById("progress");
+      var backTop=document.getElementById("backTop");
+      function setLanguage(next){
+        lang=next;
+        html.lang=next;
+        html.dir=next==="fa"?"rtl":"ltr";
+        document.querySelectorAll("[data-fa][data-en]").forEach(function(el){
+          el.textContent=el.getAttribute("data-"+next);
+        });
+        langButton.textContent=next==="fa"?"EN":"فا";
+      }
+      langButton.addEventListener("click",function(){setLanguage(lang==="fa"?"en":"fa");});
+      menuButton.addEventListener("click",function(){nav.classList.toggle("open");});
+      nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");});});
+      function onScroll(){
+        var max=document.documentElement.scrollHeight-window.innerHeight;
+        var pct=max>0?(window.scrollY/max)*100:0;
+        progress.style.width=pct+"%";
+        backTop.classList.toggle("show",window.scrollY>500);
+      }
+      window.addEventListener("scroll",onScroll,{passive:true});
+      onScroll();
+      backTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+      var copy=document.getElementById("copyHash");
+      copy.addEventListener("click",function(){
+        var value=document.getElementById("hashValue").textContent;
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(value).then(function(){copy.textContent=lang==="fa"?"کپی شد":"Copied";}).catch(function(){copy.textContent=lang==="fa"?"کپی نشد":"Copy failed";});
+        }else{
+          var area=document.createElement("textarea");area.value=value;document.body.appendChild(area);area.select();
+          try{document.execCommand("copy");copy.textContent=lang==="fa"?"کپی شد":"Copied";}catch(e){copy.textContent=lang==="fa"?"کپی نشد":"Copy failed";}
+          area.remove();
+        }
+      });
+      if("IntersectionObserver" in window){
+        var observer=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}});
+        },{threshold:.12});
+        document.querySelectorAll(".reveal").forEach(function(el){observer.observe(el);});
+      }else{
+        document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("visible");});
+      }
+    })();
+  </script>
+</body>
+</html>
