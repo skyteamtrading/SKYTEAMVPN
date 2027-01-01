@@ -1,7 +1,8 @@
 # انتشار SKYTEAMVPN نسخه 2.14.7
 
 ## وضعیت انتشار
-<badge-placeholder></badge-placeholder>
+این نسخه به‌صورت Source Release در GitHub منتشر شده و فایل ZIP سورس به‌همراه فایل‌های کنترل یکپارچگی در صفحهٔ انتشار قرار دارد.
+
 نسخهٔ 2.14.7 به‌عنوان **Source Release** در GitHub منتشر شده و آرشیو 83 فایلی سورس به Release رسمی با تگ `v2.14.7` پیوست شده است.
 
 - صفحهٔ انتشار: https://github.com/skyteamtrading/SKYTEAMVPN/releases/tag/v2.14.7
